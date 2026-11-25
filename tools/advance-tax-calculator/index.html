@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advance Tax Calculator – Instalments &amp; Due Dates | Jinfinity Advisors</title>
+<meta name="description" content="Estimate advance tax and instalment amounts for 15 June, 15 September, 15 December and 15 March.">
+<link rel="canonical" href="https://www.jinfinityadvisors.in/tools/advance-tax-calculator/">
+<meta name="theme-color" content="#0A1A38">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jinfinity Advisors">
+<meta property="og:title" content="Advance Tax Calculator – Instalments &amp; Due Dates | Jinfinity Advisors">
+<meta property="og:description" content="Estimate advance tax and instalment amounts for 15 June, 15 September, 15 December and 15 March.">
+<meta property="og:url" content="https://www.jinfinityadvisors.in/tools/advance-tax-calculator/">
+<meta property="og:image" content="https://www.jinfinityadvisors.in/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=20261123c">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="../../" aria-label="Jinfinity Advisors – home">
+      <img src="../../assets/mark-white.png" alt="" width="34" height="31">
+      <span class="brand-txt"><b>JINFINITY</b><small>ADVISORS</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="../../#services">Services</a>
+      <a href="../../#who">Who we serve</a>
+      <a href="../../#about">About</a>
+      <a href="../../#faq">FAQ</a>
+      <a href="../../#calendar">Due dates</a>
+      <a href="../../#tools">Tax tools</a>
+      <a class="btn btn-navy" href="../../#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span></span></button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile">
+    <a href="../../#services">Services</a>
+    <a href="../../#who">Who we serve</a>
+    <a href="../../#about">About</a>
+    <a href="../../#faq">FAQ</a>
+    <a href="../../#calendar">Due dates</a>
+    <a href="../../#tools">Tax tools</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../">Home</a> / <a href="../../#tools">Free tools</a></p>
+    <h1>Advance tax calculator</h1>
+    <p class="lead">Estimate your advance tax and the amount due on each instalment date.</p>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="wrap calc">
+    <form class="card form" id="atForm" novalidate>
+      <div class="field">
+        <label for="year">Year</label>
+        <select id="year" name="year">
+          <option value="2026-27">Tax Year 2026-27 (FY 2026-27)</option>
+          <option value="2025-26">FY 2025-26 (AY 2026-27)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tax regime</label>
+        <div class="seg" role="group" aria-label="Tax regime">
+          <button type="button" data-regime="new" aria-pressed="true">New</button>
+          <button type="button" data-regime="old" aria-pressed="false">Old</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="age">Your age</label>
+        <select id="age" name="age">
+          <option value="normal">Below 60</option>
+          <option value="senior">60 to 79</option>
+          <option value="super">80 and above</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="salary">Salary / pension (₹ per year)</label>
+        <input id="salary" inputmode="numeric" placeholder="0" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="other">Business &amp; other income (₹ per year)</label>
+        <input id="other" inputmode="numeric" placeholder="0" autocomplete="off">
+      </div>
+      <div class="field" id="dedField">
+        <label for="deductions">Deductions — old regime (₹)</label>
+        <input id="deductions" inputmode="numeric" placeholder="0" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="tds">TDS / TCS for the year (₹)</label>
+        <input id="tds" inputmode="numeric" placeholder="0" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="biz">Business or professional income?</label>
+        <select id="biz">
+          <option value="regular">Yes — regular books</option>
+          <option value="presumptive">Yes — presumptive scheme</option>
+          <option value="none">No</option>
+        </select>
+      </div>
+    </form>
+
+    <div class="card" aria-live="polite">
+      <div class="result-top">
+        <div class="rbox"><h3>Total tax (estimate)</h3><div class="amt" id="amtTotal">₹0</div></div>
+        <div class="rbox best"><h3>Advance tax payable</h3><div class="amt" id="amtAdv">₹0</div></div>
+      </div>
+      <div class="verdict" id="verdict">Enter your income to see the schedule.</div>
+      <div class="tbl-wrap">
+        <table class="sched" id="sched">
+          <thead><tr><th>Due date</th><th>Cumulative</th><th>Pay by this date</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="est" id="cite"></p>
+      <p class="est">Estimate only, for resident individuals with income taxed at normal slab rates. Interest for late or short payment is not calculated here. This is not professional advice.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="../../assets/mark.png" alt="" width="36" height="33"><b>JINFINITY ADVISORS</b></div>
+        <p>Beyond Compliance. Delivering Confidence.<br>Finance, tax &amp; compliance consultants, Jaipur.</p>
+        
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="../../#services">Services</a></li>
+          <li><a href="../../#calendar">Compliance calendar</a></li>
+          <li><a href="../../tools/income-tax-calculator/">Income tax calculator</a></li>
+          <li><a href="../../tools/advance-tax-calculator/">Advance tax calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Office</h4>
+        <p>C-15, Durga Plaza, 2nd Floor, Shivpuri, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012</p>
+        <p>Monday to Saturday, 10 AM – 7 PM · Sunday closed</p>
+      </div>
+    </div>
+    <p class="disclaimer">Information on this website is general in nature and is not professional advice. Calculators give estimates only; actual liability depends on your full facts and the law in force. Filings that require certification by a qualified professional are coordinated with qualified professionals where the law requires.<br>© 2026 Jinfinity Advisors. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="../../assets/main.js?v=20261119" defer></script>
+<script src="../../assets/tax.js?v=20261119" defer></script><script src="../../assets/calc.js?v=20261119" defer></script>
+</body>
+</html>
